@@ -58,7 +58,7 @@ flowchart TD
 
 - Python 3.10 or higher
 - pip (Python package manager)
-- (Optional) Azure OCR credentials for scanned PDF support
+- Azure OCR credentials for scanned PDF support(We have removed the keys for security purpose).
 
 ### Required Libraries
 
@@ -86,8 +86,8 @@ python -m spacy download en_core_web_sm
 
 1. **Clone the repository:**
     ```sh
-    git clone <your-repo-url>
-    cd <repo-directory>
+    git clone https://github.com/ankitkumar-09/SoFs-Event-Extractor
+    cd SoFs-Event-Extractor
     ```
 
 2. **Install dependencies:**
