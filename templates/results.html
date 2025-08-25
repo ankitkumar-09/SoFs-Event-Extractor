@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+	<div class="col-lg-10">
+		<div class="card p-4">
+			<h5 class="mb-3">Results for: {{ filename }}</h5>
+			{% if error %}
+				<div class="alert alert-danger">{{ error }}</div>
+			{% endif %}
+			{% if events and events|length > 0 %}
+				<div class="d-flex gap-2 mb-3">
+					<form method="post" action="{{ url_for('download_json') }}">
+						<input type="hidden" name="raw_json" value='{{ raw_json|safe }}'>
+						<button class="btn btn-outline-secondary" type="submit">Download JSON</button>
+					</form>
+					<form method="post" action="{{ url_for('download_csv') }}">
+						<input type="hidden" name="raw_json" value='{{ raw_json|safe }}'>
+						<button class="btn btn-outline-secondary" type="submit">Download CSV</button>
+					</form>
+					{% if raw_debug %}
+					<button class="btn btn-outline-info" type="button" data-bs-toggle="collapse" data-bs-target="#dbg">Toggle Debug</button>
+					{% endif %}
+				</div>
+				<div class="table-responsive">
+					<table class="table table-sm table-striped align-middle">
+						<thead>
+							<tr>
+								<th>Event</th>
+								<th>Start</th>
+								<th>End</th>
+								<th>Notes</th>
+								<th>Source</th>
+							</tr>
+						</thead>
+						<tbody>
+							{% for e in events %}
+							<tr>
+								<td>{{ e.event }}</td>
+								<td>{{ e.start }}</td>
+								<td>{{ e.end }}</td>
+								<td>{{ e.notes }}</td>
+								<td class="text-muted small">{{ e.source }}</td>
+							</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+				{% if raw_debug %}
+				<div id="dbg" class="collapse mt-3">
+					<pre class="bg-light p-3 border rounded" style="white-space:pre-wrap;">{{ raw_debug }}</pre>
+				</div>
+				{% endif %}
+			{% else %}
+				<div class="alert alert-warning">No events detected. Try another file.</div>
+			{% endif %}
+		</div>
+	</div>
+</div>
+{% endblock %}
